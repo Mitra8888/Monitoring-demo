@@ -1,0 +1,30 @@
+all:
+  hosts:
+    grafana:
+      ansible_host: ${grafana_ip} #public ip of grafana instance
+      ansible_user: ubuntu
+      ansible_ssh_private_key_file: ./monitoring
+
+    prometheus:
+      ansible_host: ${prometheus_ip} #public ip of prometheus instance 
+      ansible_user: ubuntu
+      ansible_ssh_private_key_file: ./monitoring
+
+    loki:
+      ansible_host: ${loki_ip} #public ip of loki instance
+      ansible_user: ubuntu
+      ansible_ssh_private_key_file: ./monitoring
+
+  children:
+    monitoring:
+      hosts:
+        grafana:
+        prometheus:
+        loki:
+
+    project:
+      children:
+        monitoring:
+      vars:
+        ansible_user: ubuntu
+        ansible_ssh_private_key_file: ./monitoring
